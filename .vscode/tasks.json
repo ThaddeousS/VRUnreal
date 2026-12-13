@@ -1,0 +1,47 @@
+{
+	// Run with Ctrl+Shift+P > "Tasks: Run Task", or Ctrl+Shift+B for the default.
+	// The engine path is in each command; update it if you move or upgrade Unreal.
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build C++ (editor)",
+			"type": "process",
+			"command": "C:/Users/freak/Epic Games/UE_5.9/Engine/Build/BatchFiles/Build.bat",
+			"args": ["VRUnrealEditor", "Win64", "Development", "-Project=${workspaceFolder}/VRUnreal.uproject", "-WaitMutex"],
+			"group": "build",
+			"problemMatcher": "$msCompile",
+			"presentation": { "reveal": "silent", "panel": "dedicated", "clear": true }
+		},
+		{
+			"label": "Launch game (desktop)",
+			"detail": "Keyboard and mouse, even if a headset is connected",
+			"type": "process",
+			"command": "C:/Users/freak/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe",
+			"args": ["${workspaceFolder}/VRUnreal.uproject", "-game", "-windowed", "-ResX=1600", "-ResY=900", "-desktop", "-log"],
+			"dependsOn": "Build C++ (editor)",
+			"group": "build",
+			"problemMatcher": [],
+			"presentation": { "reveal": "never", "panel": "dedicated" }
+		},
+		{
+			"label": "Launch game (VR)",
+			"detail": "Start Meta Quest Link and connect the headset first",
+			"type": "process",
+			"command": "C:/Users/freak/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe",
+			"args": ["${workspaceFolder}/VRUnreal.uproject", "-game", "-vr", "-log"],
+			"dependsOn": "Build C++ (editor)",
+			"group": "build",
+			"problemMatcher": [],
+			"presentation": { "reveal": "never", "panel": "dedicated" }
+		},
+		{
+			"label": "Open editor",
+			"type": "process",
+			"command": "C:/Users/freak/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe",
+			"args": ["${workspaceFolder}/VRUnreal.uproject"],
+			"dependsOn": "Build C++ (editor)",
+			"problemMatcher": [],
+			"presentation": { "reveal": "never", "panel": "dedicated" }
+		}
+	]
+}
